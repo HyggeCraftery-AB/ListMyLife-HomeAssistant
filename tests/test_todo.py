@@ -8,7 +8,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.todo import DOMAIN as TODO_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
 import pytest
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
@@ -266,3 +266,17 @@ async def test_list_removed_in_app(
     await hass.async_block_till_done()
     assert hass.states.get(SHOP).state == "unavailable"
     assert aioclient_mock.mock_calls[-1][2] == {"changes": [], "cursor": "100"}
+
+
+async def test_lists_get_their_name_as_alias_once(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, config_entry
+) -> None:
+    await setup(hass, aioclient_mock, config_entry)
+    registry = er.async_get(hass)
+    assert "To-do" in registry.async_get(TODO).aliases
+    assert "Einkauf" in registry.async_get(SHOP).aliases
+    # The owner removes the alias: it does not come back after a reload.
+    registry.async_update_entity(SHOP, aliases=[er.COMPUTED_NAME])
+    await hass.config_entries.async_reload(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert registry.async_get(SHOP).aliases == [er.COMPUTED_NAME]

@@ -13,6 +13,7 @@ from homeassistant.components.todo import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -38,6 +39,8 @@ TODO_FEATURES = (
     | TodoListEntityFeature.SET_DUE_DATETIME_ON_ITEM
 )
 SORT_GAP = 1000.0
+# Unique ids of lists that already got their name as alias (in the config entry data).
+ALIASED = "aliased"
 
 
 async def async_setup_entry(
@@ -134,6 +137,32 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
         self._attr_icon = (
             "mdi:checkbox-marked-circle-outline" if kind == "todo" else "mdi:cart-outline"
         )
+
+    async def async_added_to_hass(self) -> None:
+        """Give a new list its plain name as alias once, so Assist knows "Lebensmittel"."""
+        await super().async_added_to_hass()
+        self._alias_once()
+
+    @callback
+    def _alias_once(self) -> None:
+        entry = self.coordinator.config_entry
+        done = list(entry.data.get(ALIASED, []))
+        name = self._list.get("name")
+        if not name or self._attr_unique_id in done:
+            return
+        registry = er.async_get(self.hass)
+        reg_entry = registry.async_get(self.entity_id)
+        if reg_entry is None:
+            return
+        current = reg_entry.aliases
+        # Leave aliases the owner set alone. Since 2026 the list also holds a marker for the
+        # full name (not a string); before that it was a set of strings.
+        if not any(isinstance(a, str) for a in current):
+            aliases: Any = {*current, name} if isinstance(current, set) else [*current, name]
+            registry.async_update_entity(self.entity_id, aliases=aliases)
+        # Only once: an alias the owner removes or changes stays as they left it.
+        done.append(self._attr_unique_id)
+        self.hass.config_entries.async_update_entry(entry, data={**entry.data, ALIASED: done})
 
     @property
     def _list(self) -> dict[str, Any]:
