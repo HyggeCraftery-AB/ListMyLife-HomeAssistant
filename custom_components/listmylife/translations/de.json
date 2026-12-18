@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "ListMyLife verbinden",
-        "description": "Öffne in der ListMyLife-App Einstellungen → Mit ChatGPT, Claude und Co. verbinden → Neue Verbindung → Home Assistant und gib den 6-stelligen Code hier ein. Er gilt 10 Minuten.\n\nFree: Home Assistant belegt deine eine Verbindung. In den ersten 30 Tagen aktualisieren sich die Listen jede Minute, danach zweimal am Tag (25 Aufrufe pro Woche). Pro: jede Minute, ohne Grenzen.",
+        "description": "Öffne in der ListMyLife-App Einstellungen → Mit ChatGPT, Claude und Co. verbinden → Neue Verbindung → Home Assistant und gib den 6-stelligen Code hier ein. Er gilt 10 Minuten.\n\nFree: Home Assistant belegt deine eine Verbindung. In den ersten 30 Tagen aktualisieren sich die Listen jede Minute, danach zweimal am Tag (25 Aufrufe pro Woche). Pro (Einmalkauf, kein Abo): jede Minute, ohne Grenzen.",
         "data": {
           "code": "Code aus der App"
         },
@@ -36,8 +36,8 @@
       "invalid_format": "Bitte die 6 Ziffern aus der App eingeben.",
       "invalid_code": "Der Code ist falsch, abgelaufen oder schon benutzt. Erzeuge in der App einen neuen.",
       "too_many_tries": "Zu viele falsche Codes. Bitte ein paar Minuten warten.",
-      "connection_limit": "Free hat eine Verbindung, und die ist schon belegt (KI-Assistent oder API-Schlüssel). Entferne sie in der App oder hol dir ListMyLife Pro (Einmalkauf).",
-      "calls_used_up": "Die freien Aufrufe dieser Woche sind aufgebraucht. Neue gibt es am Montag, oder hol dir ListMyLife Pro (Einmalkauf).",
+      "connection_limit": "Free hat eine Verbindung, und die ist schon belegt (KI-Assistent oder API-Schlüssel). Entferne sie in der App oder hol dir ListMyLife Pro (Einmalkauf, kein Abo).",
+      "calls_used_up": "Die freien Aufrufe dieser Woche sind aufgebraucht. Neue gibt es am Montag, oder hol dir ListMyLife Pro (Einmalkauf, kein Abo).",
       "cannot_connect": "ListMyLife ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
       "unknown": "Etwas Unerwartetes ist passiert. Bitte noch einmal versuchen."
     },

@@ -28,11 +28,11 @@ No account, no password and no API key to copy.
 
 ## Free and Pro
 
-Every call to ListMyLife counts:
+ListMyLife Pro is a one-time purchase in the app: no subscription, no renewal. Every call to ListMyLife counts:
 
 | | Updates |
 |---|---|
-| Pro (one-time purchase) | every minute, no limits |
+| Pro (one-time purchase in the app, no subscription) | every minute, no limits |
 | Free, first 30 days after connecting | every minute |
 | Free after that | twice a day (25 calls a week for reading and changes) |
 

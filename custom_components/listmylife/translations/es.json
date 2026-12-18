@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Conectar ListMyLife",
-        "description": "En la app ListMyLife abre Ajustes → Conectar ChatGPT, Claude y más → Nueva conexión → Home Assistant e introduce aquí el código de 6 dígitos. Vale 10 minutos.\n\nFree: Home Assistant usa tu única conexión. Los primeros 30 días las listas se actualizan cada minuto, después dos veces al día (25 llamadas por semana). Pro: cada minuto, sin límites.",
+        "description": "En la app ListMyLife abre Ajustes → Conectar ChatGPT, Claude y más → Nueva conexión → Home Assistant e introduce aquí el código de 6 dígitos. Vale 10 minutos.\n\nFree: Home Assistant usa tu única conexión. Los primeros 30 días las listas se actualizan cada minuto, después dos veces al día (25 llamadas por semana). Pro (compra única, sin suscripción): cada minuto, sin límites.",
         "data": {
           "code": "Código de la app"
         },
@@ -36,8 +36,8 @@
       "invalid_format": "Introduce los 6 dígitos de la app.",
       "invalid_code": "El código es incorrecto, ha caducado o ya se usó. Crea uno nuevo en la app.",
       "too_many_tries": "Demasiados códigos incorrectos. Espera unos minutos.",
-      "connection_limit": "Free tiene una conexión y ya está en uso (un asistente de IA o una clave API). Elimínala en la app o consigue ListMyLife Pro (compra única).",
-      "calls_used_up": "Las llamadas gratuitas de esta semana se han agotado. Habrá nuevas el lunes, o consigue ListMyLife Pro (compra única).",
+      "connection_limit": "Free tiene una conexión y ya está en uso (un asistente de IA o una clave API). Elimínala en la app o consigue ListMyLife Pro (compra única, sin suscripción).",
+      "calls_used_up": "Las llamadas gratuitas de esta semana se han agotado. Habrá nuevas el lunes, o consigue ListMyLife Pro (compra única, sin suscripción).",
       "cannot_connect": "No se pudo conectar con ListMyLife. Comprueba la conexión a Internet e inténtalo de nuevo.",
       "unknown": "Ocurrió algo inesperado. Inténtalo de nuevo."
     },

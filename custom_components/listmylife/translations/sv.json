@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Anslut ListMyLife",
-        "description": "Öppna Inställningar → Anslut ChatGPT, Claude med flera → Ny anslutning → Home Assistant i ListMyLife-appen och ange den 6-siffriga koden här. Den gäller i 10 minuter.\n\nFree: Home Assistant använder din enda anslutning. De första 30 dagarna uppdateras listorna varje minut, sedan två gånger om dagen (25 anrop per vecka). Pro: varje minut, utan gränser.",
+        "description": "Öppna Inställningar → Anslut ChatGPT, Claude med flera → Ny anslutning → Home Assistant i ListMyLife-appen och ange den 6-siffriga koden här. Den gäller i 10 minuter.\n\nFree: Home Assistant använder din enda anslutning. De första 30 dagarna uppdateras listorna varje minut, sedan två gånger om dagen (25 anrop per vecka). Pro (engångsköp, ingen prenumeration): varje minut, utan gränser.",
         "data": {
           "code": "Kod från appen"
         },
@@ -36,8 +36,8 @@
       "invalid_format": "Ange de 6 siffrorna från appen.",
       "invalid_code": "Koden är fel, har gått ut eller har redan använts. Skapa en ny i appen.",
       "too_many_tries": "För många felaktiga koder. Vänta några minuter.",
-      "connection_limit": "Free har en anslutning och den används redan (en AI-assistent eller en API-nyckel). Ta bort den i appen eller skaffa ListMyLife Pro (engångsköp).",
-      "calls_used_up": "Veckans gratis anrop är slut. Nya kommer på måndag, eller skaffa ListMyLife Pro (engångsköp).",
+      "connection_limit": "Free har en anslutning och den används redan (en AI-assistent eller en API-nyckel). Ta bort den i appen eller skaffa ListMyLife Pro (engångsköp, ingen prenumeration).",
+      "calls_used_up": "Veckans gratis anrop är slut. Nya kommer på måndag, eller skaffa ListMyLife Pro (engångsköp, ingen prenumeration).",
       "cannot_connect": "Kunde inte nå ListMyLife. Kontrollera internetanslutningen och försök igen.",
       "unknown": "Något oväntat hände. Försök igen."
     },
