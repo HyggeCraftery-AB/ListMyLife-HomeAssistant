@@ -13,7 +13,7 @@ from homeassistant.components.todo import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -39,8 +39,6 @@ TODO_FEATURES = (
     | TodoListEntityFeature.SET_DUE_DATETIME_ON_ITEM
 )
 SORT_GAP = 1000.0
-# Unique ids of lists that already got their name as alias (in the config entry data).
-ALIASED = "aliased"
 
 
 async def async_setup_entry(
@@ -48,19 +46,35 @@ async def async_setup_entry(
     entry: ListMyLifeConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Add one to-do entity per list, and new lists when they appear."""
+    """One device with one to-do entity per list; new lists appear, deleted ones go."""
     coordinator = entry.runtime_data
+    devices = dr.async_get(hass)
     known: set[str] = set()
 
     @callback
-    def add_new_lists() -> None:
-        new = [lid for lid in coordinator.data.lists if lid not in known]
+    def sync_lists() -> None:
+        lists = coordinator.data.lists
+        new = [lid for lid in lists if lid not in known]
         known.update(new)
         if new:
             async_add_entities(ListMyLifeTodoList(coordinator, lid) for lid in new)
+        for lid in list(known):
+            device = devices.async_get_device(identifiers={(DOMAIN, list_key(entry, lid))})
+            if lid not in lists:
+                # Deleted in the app or no longer shared: drop the stale device and entity.
+                known.discard(lid)
+                if device:
+                    devices.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
+            elif device and (name := lists[lid].get("name")) and device.name != name:
+                devices.async_update_device(device.id, name=name)
 
-    add_new_lists()
-    entry.async_on_unload(coordinator.async_add_listener(add_new_lists))
+    sync_lists()
+    entry.async_on_unload(coordinator.async_add_listener(sync_lists))
+
+
+def list_key(entry: ListMyLifeConfigEntry, list_id: str) -> str:
+    """Unique id of a list's entity and device."""
+    return f"{entry.unique_id}_{list_id}"
 
 
 def _due(item: dict[str, Any]) -> date | datetime | None:
@@ -118,60 +132,33 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
     """One ListMyLife list (shopping, shops or to-dos)."""
 
     _attr_has_entity_name = True
+    # The entity takes the name of its device, which is the name of the list in the app, so
+    # Assist understands "add milk to Groceries".
+    _attr_name = None
 
     def __init__(self, coordinator: ListMyLifeCoordinator, list_id: str) -> None:
         """Set up the entity."""
         super().__init__(coordinator)
         self._list_id = list_id
         entry = coordinator.config_entry
-        self._attr_unique_id = f"{entry.unique_id}_{list_id}"
+        self._attr_unique_id = list_key(entry, list_id)
+        kind = self._list.get("kind")
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, str(entry.unique_id))},
-            name="ListMyLife",
+            identifiers={(DOMAIN, self._attr_unique_id)},
+            name=self._list.get("name") or "ListMyLife",
             manufacturer="HyggeCraftery AB",
+            model="To-do list" if kind == "todo" else "Shopping list",
             entry_type=DeviceEntryType.SERVICE,
             configuration_url="https://listmylife.cloud.hyggecraftery.com",
         )
-        kind = self._list.get("kind")
         self._attr_supported_features = TODO_FEATURES if kind == "todo" else BASE_FEATURES
         self._attr_icon = (
             "mdi:checkbox-marked-circle-outline" if kind == "todo" else "mdi:cart-outline"
         )
 
-    async def async_added_to_hass(self) -> None:
-        """Give a new list its plain name as alias once, so Assist knows "Lebensmittel"."""
-        await super().async_added_to_hass()
-        self._alias_once()
-
-    @callback
-    def _alias_once(self) -> None:
-        entry = self.coordinator.config_entry
-        done = list(entry.data.get(ALIASED, []))
-        name = self._list.get("name")
-        if not name or self._attr_unique_id in done:
-            return
-        registry = er.async_get(self.hass)
-        reg_entry = registry.async_get(self.entity_id)
-        if reg_entry is None:
-            return
-        current = reg_entry.aliases
-        # Leave aliases the owner set alone. Since 2026 the list also holds a marker for the
-        # full name (not a string); before that it was a set of strings.
-        if not any(isinstance(a, str) for a in current):
-            aliases: Any = {*current, name} if isinstance(current, set) else [*current, name]
-            registry.async_update_entity(self.entity_id, aliases=aliases)
-        # Only once: an alias the owner removes or changes stays as they left it.
-        done.append(self._attr_unique_id)
-        self.hass.config_entries.async_update_entry(entry, data={**entry.data, ALIASED: done})
-
     @property
     def _list(self) -> dict[str, Any]:
         return self.coordinator.data.lists.get(self._list_id, {})
-
-    @property
-    def name(self) -> str | None:
-        """The name the list has in the app."""
-        return self._list.get("name") or "ListMyLife"
 
     @property
     def available(self) -> bool:

@@ -25,7 +25,7 @@ No account, no password and no API key to copy.
 - Items in the order of the app. The state of each entity is the number of open items.
 - Notes as description. On the to-do list: due date and time. Ticking off a repeating to-do moves it to its next date, like the app.
 - New lists appear by themselves.
-- Ready for Assist: each list gets its app name as alias once (for example *Groceries*), so "Add milk to Groceries" works without the ListMyLife prefix. Change or remove the alias as you like; it is not set again.
+- Ready for Assist: each list is its own device named like the list in the app (for example *Groceries*), so "Add milk to Groceries" works. A list renamed in the app is renamed here; a list deleted in the app (or no longer shared) is removed.
 
 ## Free and Pro
 

@@ -8,7 +8,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.todo import DOMAIN as TODO_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er, issue_registry as ir
+from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 import pytest
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
@@ -18,13 +18,14 @@ from custom_components.listmylife.coordinator import next_monday_utc, poll_inter
 
 from .conftest import SHOP_LIST, SYNC_URL, TODO_LIST, item, sync_answer
 
-SHOP = "todo.listmylife_einkauf"
-TODO = "todo.listmylife_to_do"
+SHOP = "todo.einkauf"
+TODO = "todo.to_do"
 
 
 async def setup(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, entry, **account) -> None:
     aioclient_mock.post(SYNC_URL, json=sync_answer(**account))
-    entry.add_to_hass(hass)
+    if hass.config_entries.async_get_entry(entry.entry_id) is None:
+        entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
 
@@ -264,19 +265,71 @@ async def test_list_removed_in_app(
     freezer.tick(FAST_INTERVAL + timedelta(seconds=1))
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    assert hass.states.get(SHOP).state == "unavailable"
+    # The list's device and entity are gone, the other list stays.
+    assert hass.states.get(SHOP) is None
+    assert er.async_get(hass).async_get(SHOP) is None
+    assert hass.states.get(TODO) is not None
     assert aioclient_mock.mock_calls[-1][2] == {"changes": [], "cursor": "100"}
 
 
-async def test_lists_get_their_name_as_alias_once(
+async def test_each_list_is_a_device_named_like_the_list(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, config_entry
 ) -> None:
     await setup(hass, aioclient_mock, config_entry)
-    registry = er.async_get(hass)
-    assert "To-do" in registry.async_get(TODO).aliases
-    assert "Einkauf" in registry.async_get(SHOP).aliases
-    # The owner removes the alias: it does not come back after a reload.
-    registry.async_update_entity(SHOP, aliases=[er.COMPUTED_NAME])
-    await hass.config_entries.async_reload(config_entry.entry_id)
+    assert hass.states.get(SHOP).attributes["friendly_name"] == "Einkauf"
+    entity = er.async_get(hass).async_get(SHOP)
+    device = dr.async_get(hass).async_get(entity.device_id)
+    assert device.name == "Einkauf"
+    assert device.model == "Shopping list"
+
+
+async def test_old_account_device_is_removed_and_entity_kept(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, config_entry
+) -> None:
+    config_entry.add_to_hass(hass)
+    devices = dr.async_get(hass)
+    old = devices.async_get_or_create(
+        config_entry_id=config_entry.entry_id,
+        identifiers={(DOMAIN, str(config_entry.unique_id))},
+        name="ListMyLife",
+    )
+    entities = er.async_get(hass)
+    entities.async_get_or_create(
+        "todo",
+        DOMAIN,
+        f"{config_entry.unique_id}_{SHOP_LIST}",
+        suggested_object_id="listmylife_einkauf",
+        config_entry=config_entry,
+        device_id=old.id,
+    )
+    await setup(hass, aioclient_mock, config_entry)
+    assert devices.async_get(old.id) is None
+    # Same entity id as before, now on the list's own device.
+    moved = entities.async_get("todo.listmylife_einkauf")
+    assert moved is not None
+    assert devices.async_get(moved.device_id).name == "Einkauf"
+
+
+async def test_list_renamed_in_app_renames_device(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    config_entry,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    await setup(hass, aioclient_mock, config_entry)
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(
+        SYNC_URL,
+        json={
+            "cursor": "101",
+            "account": {"status": "free", "api_free_until": "2099-01-01T00:00:00Z"},
+            "lists": [{"id": SHOP_LIST, "kind": "food", "name": "Lebensmittel", "deleted": False}],
+            "items": [],
+            "list_ids": [SHOP_LIST, TODO_LIST],
+        },
+    )
+    freezer.tick(FAST_INTERVAL + timedelta(seconds=1))
+    async_fire_time_changed(hass)
     await hass.async_block_till_done()
-    assert registry.async_get(SHOP).aliases == [er.COMPUTED_NAME]
+    entity = er.async_get(hass).async_get(SHOP)
+    assert dr.async_get(hass).async_get(entity.device_id).name == "Lebensmittel"
