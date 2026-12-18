@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Conectar ListMyLife",
-        "description": "En la app ListMyLife abre Ajustes → Conexiones API y MCP → Nueva conexión → Home Assistant e introduce aquí el código de 6 dígitos. Vale 10 minutos.\n\nFree: Home Assistant usa tu única conexión. Los primeros 30 días las listas se actualizan cada minuto, después dos veces al día (25 llamadas por semana). Pro: cada minuto, sin límites.",
+        "description": "En la app ListMyLife abre Ajustes → Conectar ChatGPT, Claude y más → Nueva conexión → Home Assistant e introduce aquí el código de 6 dígitos. Vale 10 minutos.\n\nFree: Home Assistant usa tu única conexión. Los primeros 30 días las listas se actualizan cada minuto, después dos veces al día (25 llamadas por semana). Pro: cada minuto, sin límites.",
         "data": {
           "code": "Código de la app"
         },
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Volver a conectar ListMyLife",
-        "description": "La conexión se eliminó en la app o ha caducado. Crea un código nuevo en la app (Ajustes → Conexiones API y MCP → Nueva conexión → Home Assistant) e introdúcelo aquí.",
+        "description": "La conexión se eliminó en la app o ha caducado. Crea un código nuevo en la app (Ajustes → Conectar ChatGPT, Claude y más → Nueva conexión → Home Assistant) e introdúcelo aquí.",
         "data": {
           "code": "Código de la app"
         },

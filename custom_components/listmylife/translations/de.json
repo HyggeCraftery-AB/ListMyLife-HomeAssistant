@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "ListMyLife verbinden",
-        "description": "Öffne in der ListMyLife-App Einstellungen → API und MCP Verbindungen → Neue Verbindung → Home Assistant und gib den 6-stelligen Code hier ein. Er gilt 10 Minuten.\n\nFree: Home Assistant belegt deine eine Verbindung. In den ersten 30 Tagen aktualisieren sich die Listen jede Minute, danach zweimal am Tag (25 Aufrufe pro Woche). Pro: jede Minute, ohne Grenzen.",
+        "description": "Öffne in der ListMyLife-App Einstellungen → Mit ChatGPT, Claude und Co. verbinden → Neue Verbindung → Home Assistant und gib den 6-stelligen Code hier ein. Er gilt 10 Minuten.\n\nFree: Home Assistant belegt deine eine Verbindung. In den ersten 30 Tagen aktualisieren sich die Listen jede Minute, danach zweimal am Tag (25 Aufrufe pro Woche). Pro: jede Minute, ohne Grenzen.",
         "data": {
           "code": "Code aus der App"
         },
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "ListMyLife neu verbinden",
-        "description": "Die Verbindung wurde in der App entfernt oder ist abgelaufen. Erzeuge in der App einen neuen Code (Einstellungen → API und MCP Verbindungen → Neue Verbindung → Home Assistant) und gib ihn hier ein.",
+        "description": "Die Verbindung wurde in der App entfernt oder ist abgelaufen. Erzeuge in der App einen neuen Code (Einstellungen → Mit ChatGPT, Claude und Co. verbinden → Neue Verbindung → Home Assistant) und gib ihn hier ein.",
         "data": {
           "code": "Code aus der App"
         },

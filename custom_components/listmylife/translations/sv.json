@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Anslut ListMyLife",
-        "description": "Öppna Inställningar → API- och MCP-anslutningar → Ny anslutning → Home Assistant i ListMyLife-appen och ange den 6-siffriga koden här. Den gäller i 10 minuter.\n\nFree: Home Assistant använder din enda anslutning. De första 30 dagarna uppdateras listorna varje minut, sedan två gånger om dagen (25 anrop per vecka). Pro: varje minut, utan gränser.",
+        "description": "Öppna Inställningar → Anslut ChatGPT, Claude med flera → Ny anslutning → Home Assistant i ListMyLife-appen och ange den 6-siffriga koden här. Den gäller i 10 minuter.\n\nFree: Home Assistant använder din enda anslutning. De första 30 dagarna uppdateras listorna varje minut, sedan två gånger om dagen (25 anrop per vecka). Pro: varje minut, utan gränser.",
         "data": {
           "code": "Kod från appen"
         },
@@ -13,7 +13,7 @@
       },
       "reauth_confirm": {
         "title": "Anslut ListMyLife igen",
-        "description": "Anslutningen togs bort i appen eller har gått ut. Skapa en ny kod i appen (Inställningar → API- och MCP-anslutningar → Ny anslutning → Home Assistant) och ange den här.",
+        "description": "Anslutningen togs bort i appen eller har gått ut. Skapa en ny kod i appen (Inställningar → Anslut ChatGPT, Claude med flera → Ny anslutning → Home Assistant) och ange den här.",
         "data": {
           "code": "Kod från appen"
         },
