@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Anslut ListMyLife",
+        "description": "Öppna Inställningar → API- och MCP-anslutningar → Ny anslutning → Home Assistant i ListMyLife-appen och ange den 6-siffriga koden här. Den gäller i 10 minuter.\n\nFree: Home Assistant använder din enda anslutning. De första 30 dagarna uppdateras listorna varje minut, sedan två gånger om dagen (25 anrop per vecka). Pro: varje minut, utan gränser.",
+        "data": {
+          "code": "Kod från appen"
+        },
+        "data_description": {
+          "code": "6 siffror, t.ex. 123 456."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Anslut ListMyLife igen",
+        "description": "Anslutningen togs bort i appen eller har gått ut. Skapa en ny kod i appen (Inställningar → API- och MCP-anslutningar → Ny anslutning → Home Assistant) och ange den här.",
+        "data": {
+          "code": "Kod från appen"
+        },
+        "data_description": {
+          "code": "6 siffror, t.ex. 123 456."
+        }
+      },
+      "reconfigure": {
+        "title": "Ny kod",
+        "description": "Skapa en ny kod i appen och ange den här. Den gamla anslutningen slutar fungera.",
+        "data": {
+          "code": "Kod från appen"
+        },
+        "data_description": {
+          "code": "6 siffror, t.ex. 123 456."
+        }
+      }
+    },
+    "error": {
+      "invalid_format": "Ange de 6 siffrorna från appen.",
+      "invalid_code": "Koden är fel, har gått ut eller har redan använts. Skapa en ny i appen.",
+      "too_many_tries": "För många felaktiga koder. Vänta några minuter.",
+      "connection_limit": "Free har en anslutning och den används redan (en AI-assistent eller en API-nyckel). Ta bort den i appen eller skaffa ListMyLife Pro (engångsköp).",
+      "calls_used_up": "Veckans gratis anrop är slut. Nya kommer på måndag, eller skaffa ListMyLife Pro (engångsköp).",
+      "cannot_connect": "Kunde inte nå ListMyLife. Kontrollera internetanslutningen och försök igen.",
+      "unknown": "Något oväntat hände. Försök igen."
+    },
+    "abort": {
+      "already_configured": "Det här ListMyLife-kontot är redan anslutet. Anslutningen har förnyats.",
+      "reauth_successful": "ListMyLife är anslutet igen.",
+      "reconfigure_successful": "ListMyLife är anslutet med den nya koden.",
+      "wrong_account": "Koden hör till ett annat ListMyLife-konto."
+    }
+  },
+  "issues": {
+    "api_calls_used_up": {
+      "title": "ListMyLife: gratis anrop slut",
+      "description": "Veckans 25 gratis anrop är slut. Home Assistant visar senaste läget och uppdateras igen {until}. ListMyLife Pro (engångsköp, ingen prenumeration) tar bort gränsen."
+    }
+  },
+  "exceptions": {
+    "limit_reached": {
+      "message": "ListMyLife Free-gräns: {message}"
+    },
+    "api_error": {
+      "message": "ListMyLife kunde inte spara ändringen: {message}"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecter ListMyLife",
+        "description": "Dans l’app ListMyLife, ouvrez Réglages → Connexions API et MCP → Nouvelle connexion → Home Assistant et saisissez ici le code à 6 chiffres. Il est valable 10 minutes.\n\nFree : Home Assistant utilise votre unique connexion. Pendant les 30 premiers jours, les listes se mettent à jour chaque minute, ensuite deux fois par jour (25 appels par semaine). Pro : chaque minute, sans limites.",
+        "data": {
+          "code": "Code de l’app"
+        },
+        "data_description": {
+          "code": "6 chiffres, par ex. 123 456."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnecter ListMyLife",
+        "description": "La connexion a été supprimée dans l’app ou a expiré. Créez un nouveau code dans l’app (Réglages → Connexions API et MCP → Nouvelle connexion → Home Assistant) et saisissez-le ici.",
+        "data": {
+          "code": "Code de l’app"
+        },
+        "data_description": {
+          "code": "6 chiffres, par ex. 123 456."
+        }
+      },
+      "reconfigure": {
+        "title": "Nouveau code",
+        "description": "Créez un nouveau code dans l’app et saisissez-le ici. L’ancienne connexion cessera de fonctionner.",
+        "data": {
+          "code": "Code de l’app"
+        },
+        "data_description": {
+          "code": "6 chiffres, par ex. 123 456."
+        }
+      }
+    },
+    "error": {
+      "invalid_format": "Saisissez les 6 chiffres de l’app.",
+      "invalid_code": "Ce code est faux, expiré ou déjà utilisé. Créez-en un nouveau dans l’app.",
+      "too_many_tries": "Trop de codes erronés. Patientez quelques minutes.",
+      "connection_limit": "Free a une seule connexion et elle est déjà utilisée (un assistant IA ou une clé API). Supprimez-la dans l’app ou passez à ListMyLife Pro (achat unique).",
+      "calls_used_up": "Les appels gratuits de la semaine sont épuisés. De nouveaux arrivent lundi, ou passez à ListMyLife Pro (achat unique).",
+      "cannot_connect": "Impossible de joindre ListMyLife. Vérifiez la connexion Internet et réessayez.",
+      "unknown": "Une erreur inattendue s’est produite. Réessayez."
+    },
+    "abort": {
+      "already_configured": "Ce compte ListMyLife est déjà connecté. La connexion a été renouvelée.",
+      "reauth_successful": "ListMyLife est de nouveau connecté.",
+      "reconfigure_successful": "ListMyLife est connecté avec le nouveau code.",
+      "wrong_account": "Ce code appartient à un autre compte ListMyLife."
+    }
+  },
+  "issues": {
+    "api_calls_used_up": {
+      "title": "ListMyLife : appels gratuits épuisés",
+      "description": "Les 25 appels gratuits de la semaine sont épuisés. Home Assistant affiche le dernier état et se met à jour à nouveau le {until}. ListMyLife Pro (achat unique, sans abonnement) supprime la limite."
+    }
+  },
+  "exceptions": {
+    "limit_reached": {
+      "message": "Limite ListMyLife Free : {message}"
+    },
+    "api_error": {
+      "message": "ListMyLife n’a pas pu enregistrer la modification : {message}"
+    }
+  }
+}

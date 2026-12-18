@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ListMyLife verbinden",
+        "description": "Öffne in der ListMyLife-App Einstellungen → API und MCP Verbindungen → Neue Verbindung → Home Assistant und gib den 6-stelligen Code hier ein. Er gilt 10 Minuten.\n\nFree: Home Assistant belegt deine eine Verbindung. In den ersten 30 Tagen aktualisieren sich die Listen jede Minute, danach zweimal am Tag (25 Aufrufe pro Woche). Pro: jede Minute, ohne Grenzen.",
+        "data": {
+          "code": "Code aus der App"
+        },
+        "data_description": {
+          "code": "6 Ziffern, z. B. 123 456."
+        }
+      },
+      "reauth_confirm": {
+        "title": "ListMyLife neu verbinden",
+        "description": "Die Verbindung wurde in der App entfernt oder ist abgelaufen. Erzeuge in der App einen neuen Code (Einstellungen → API und MCP Verbindungen → Neue Verbindung → Home Assistant) und gib ihn hier ein.",
+        "data": {
+          "code": "Code aus der App"
+        },
+        "data_description": {
+          "code": "6 Ziffern, z. B. 123 456."
+        }
+      },
+      "reconfigure": {
+        "title": "Neuer Code",
+        "description": "Erzeuge in der App einen neuen Code und gib ihn hier ein. Die alte Verbindung hört dann auf zu funktionieren.",
+        "data": {
+          "code": "Code aus der App"
+        },
+        "data_description": {
+          "code": "6 Ziffern, z. B. 123 456."
+        }
+      }
+    },
+    "error": {
+      "invalid_format": "Bitte die 6 Ziffern aus der App eingeben.",
+      "invalid_code": "Der Code ist falsch, abgelaufen oder schon benutzt. Erzeuge in der App einen neuen.",
+      "too_many_tries": "Zu viele falsche Codes. Bitte ein paar Minuten warten.",
+      "connection_limit": "Free hat eine Verbindung, und die ist schon belegt (KI-Assistent oder API-Schlüssel). Entferne sie in der App oder hol dir ListMyLife Pro (Einmalkauf).",
+      "calls_used_up": "Die freien Aufrufe dieser Woche sind aufgebraucht. Neue gibt es am Montag, oder hol dir ListMyLife Pro (Einmalkauf).",
+      "cannot_connect": "ListMyLife ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
+      "unknown": "Etwas Unerwartetes ist passiert. Bitte noch einmal versuchen."
+    },
+    "abort": {
+      "already_configured": "Dieses ListMyLife-Konto ist schon verbunden. Die Verbindung wurde erneuert.",
+      "reauth_successful": "ListMyLife ist wieder verbunden.",
+      "reconfigure_successful": "ListMyLife ist mit dem neuen Code verbunden.",
+      "wrong_account": "Dieser Code gehört zu einem anderen ListMyLife-Konto."
+    }
+  },
+  "issues": {
+    "api_calls_used_up": {
+      "title": "ListMyLife: freie Aufrufe aufgebraucht",
+      "description": "Die 25 freien Aufrufe dieser Woche sind aufgebraucht. Home Assistant zeigt den letzten Stand und aktualisiert wieder am {until}. ListMyLife Pro (Einmalkauf, kein Abo) hebt die Grenze auf."
+    }
+  },
+  "exceptions": {
+    "limit_reached": {
+      "message": "ListMyLife-Free-Grenze: {message}"
+    },
+    "api_error": {
+      "message": "ListMyLife konnte die Änderung nicht speichern: {message}"
+    }
+  }
+}
