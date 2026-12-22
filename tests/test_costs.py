@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import timedelta
 from typing import Any
 
@@ -14,7 +15,10 @@ from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     async_fire_time_changed,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant_custom_component.test_util.aiohttp import (
+    AiohttpClientMocker,
+    AiohttpClientMockResponse,
+)
 
 from custom_components.listmylife.const import API_BASE, CONF_TOKEN, DOMAIN, FAST_INTERVAL
 from custom_components.listmylife.diagnostics import async_get_config_entry_diagnostics
@@ -226,6 +230,36 @@ async def test_set_cost_shows_at_once(
     assert hass.states.get("sensor.costs_budgets").state == "0.0"
     # One call for the first update, one for the change.
     assert aioclient_mock.call_count == 2
+
+
+async def test_set_cost_is_not_undone_by_a_running_update(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, config_entry: MockConfigEntry
+) -> None:
+    before = allowed(VOLVO, NETFLIX, SALARY)
+    await setup(hass, aioclient_mock, config_entry, before)
+    started, answered = asyncio.Event(), asyncio.Event()
+
+    async def slow_answer(method: str, url: str, data: Any) -> AiohttpClientMockResponse:
+        started.set()
+        await answered.wait()
+        return AiohttpClientMockResponse(method, url, json=before)
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(SYNC_URL, side_effect=slow_answer)
+    month = {"income": 30000.0, "costs": 4564.0, "left": 25436.0}
+    changed = {**NETFLIX, "amount": 169.0, "per_month": 169.0}
+    aioclient_mock.post(
+        COSTS_URL, json={**changed, "already_exists": True, "currency": "SEK", "month": month}
+    )
+    update = hass.async_create_task(config_entry.runtime_data.async_refresh())
+    await started.wait()
+    change = hass.async_create_task(set_cost(hass, name="Netflix", amount=169))
+    for _ in range(10):
+        await asyncio.sleep(0)
+    answered.set()
+    await asyncio.gather(update, change)
+    assert hass.states.get(LEFT).state == "25436.0"
+    assert hass.states.get(SUBSCRIPTIONS).state == "169.0"
 
 
 async def test_set_cost_right_after_allowing_it(

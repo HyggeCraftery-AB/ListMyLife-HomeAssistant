@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Awaitable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -121,6 +122,9 @@ class ListMyLifeCoordinator(DataUpdateCoordinator[ListMyLifeData]):
         )
         self.client = client
         self._cursor: str | None = None
+        # One call at a time: an update answered before a change must not arrive after it and put
+        # the old state back.
+        self._lock = asyncio.Lock()
         self._data = ListMyLifeData()
         self.paused_until: datetime | None = None
 
@@ -135,7 +139,8 @@ class ListMyLifeCoordinator(DataUpdateCoordinator[ListMyLifeData]):
             # Calls are used up until Monday: keep what we have, ask nobody.
             return self._data
         try:
-            answer = await self.client.sync(self._cursor)
+            async with self._lock:
+                answer = await self.client.sync(self._cursor)
         except ListMyLifeAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except ListMyLifeLimitError as err:
@@ -211,7 +216,8 @@ class ListMyLifeCoordinator(DataUpdateCoordinator[ListMyLifeData]):
     async def async_change[T](self, call: Awaitable[T]) -> T:
         """Run a change and turn API errors into messages for the user."""
         try:
-            return await call
+            async with self._lock:
+                return await call
         except ListMyLifeLimitError as err:
             if err.limit == "api_calls":
                 # Stop polling until Monday too.

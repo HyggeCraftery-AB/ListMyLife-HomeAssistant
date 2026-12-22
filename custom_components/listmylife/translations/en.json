@@ -148,7 +148,7 @@
         },
         "every": {
           "name": "Period",
-          "description": "The amount is per month if you leave this out."
+          "description": "For a new entry the amount is per month if you leave this out. An existing entry keeps its period."
         },
         "deal": {
           "name": "Car: rate",

@@ -55,9 +55,10 @@ automation:
           name: Electricity
           kind: fixed
           amount: "{{ states('sensor.electricity_cost_last_month') | float }}"
+          every: month
 ```
 
-`kind` is `fixed`, `car`, `subscription`, `flat_rate`, `once` or `income`, `every` is `month` (default), `quarter`, `half_year` or `year`. Everything you leave out stays as it is. Each action is one call.
+`kind` is `fixed`, `car`, `subscription`, `flat_rate`, `once` or `income`, `every` is `month`, `quarter`, `half_year` or `year`. A new entry counts per month if you leave `every` out; an existing entry keeps everything you leave out, also its period. Each action is one call.
 
 ## Free and Pro
 

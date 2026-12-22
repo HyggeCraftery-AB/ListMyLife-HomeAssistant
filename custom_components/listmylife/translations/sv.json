@@ -148,7 +148,7 @@
         },
         "every": {
           "name": "Period",
-          "description": "Utan uppgift gäller beloppet per månad."
+          "description": "Utan uppgift gäller månad för en ny post. En befintlig post behåller sin period."
         },
         "deal": {
           "name": "Bil: betalning",

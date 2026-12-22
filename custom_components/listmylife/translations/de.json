@@ -148,7 +148,7 @@
         },
         "every": {
           "name": "Zeitraum",
-          "description": "Ohne Angabe gilt der Betrag im Monat."
+          "description": "Ohne Angabe gilt bei einem neuen Eintrag der Monat. Ein vorhandener behält seinen Zeitraum."
         },
         "deal": {
           "name": "Auto: Rate",

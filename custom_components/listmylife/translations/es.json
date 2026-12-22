@@ -148,7 +148,7 @@
         },
         "every": {
           "name": "Periodo",
-          "description": "Si no lo indicas, el importe es al mes."
+          "description": "Si no lo indicas, una entrada nueva cuenta al mes. Una existente conserva su periodo."
         },
         "deal": {
           "name": "Coche: pago",

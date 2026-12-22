@@ -148,7 +148,7 @@
         },
         "every": {
           "name": "Période",
-          "description": "Sans indication, le montant est par mois."
+          "description": "Sans indication, une nouvelle entrée compte par mois. Une entrée existante garde sa période."
         },
         "deal": {
           "name": "Voiture : paiement",
