@@ -39,16 +39,17 @@ jobs:
         include:
           - name: newest Home Assistant
             python: "3.14"
-            library: pytest-homeassistant-custom-component
-          # The version hacs.json asks for. Raise both together.
+            packages: pytest-homeassistant-custom-component
+          # The version hacs.json asks for. Raise both together. Its aiodns 3.5.0 breaks with
+          # pycares 5 but does not exclude it.
           - name: Home Assistant 2025.12.0
             python: "3.13"
-            library: pytest-homeassistant-custom-component==0.13.298
+            packages: pytest-homeassistant-custom-component==0.13.298 pycares==4.11.0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install -r requirements_test.txt "${{ matrix.library }}"
+      - run: pip install -r requirements_test.txt ${{ matrix.packages }}
       - run: ruff check . && ruff format --check .
       - run: pytest
