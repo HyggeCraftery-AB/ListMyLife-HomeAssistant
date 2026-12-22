@@ -60,6 +60,113 @@
     },
     "api_error": {
       "message": "ListMyLife could not save the change: {message}"
+    },
+    "costs_off": {
+      "message": "Costs are switched off for Home Assistant. Allow them in the ListMyLife app: Settings → Connect ChatGPT, Claude and more → Home Assistant → Costs."
+    },
+    "no_account": {
+      "message": "ListMyLife is not connected."
+    },
+    "which_account": {
+      "message": "Several ListMyLife accounts are connected. Choose one."
+    }
+  },
+  "device": {
+    "costs": {
+      "name": "Costs"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "left": {
+        "name": "Left over per month"
+      },
+      "total": {
+        "name": "Total per month"
+      },
+      "income": {
+        "name": "Income per month"
+      },
+      "fixed": {
+        "name": "Home & fixed costs"
+      },
+      "cars": {
+        "name": "Cars"
+      },
+      "subscriptions": {
+        "name": "Subscriptions"
+      },
+      "flat_rates": {
+        "name": "Budgets"
+      }
+    }
+  },
+  "selector": {
+    "cost_kind": {
+      "options": {
+        "subscription": "Subscription",
+        "car": "Car",
+        "fixed": "Fixed cost (rent, power)",
+        "flat_rate": "Budget (groceries, eating out)",
+        "once": "One-off (holiday, new tyres)",
+        "income": "Income"
+      }
+    },
+    "cost_every": {
+      "options": {
+        "month": "a month",
+        "quarter": "a quarter",
+        "half_year": "every six months",
+        "year": "a year"
+      }
+    },
+    "car_deal": {
+      "options": {
+        "lease": "Lease",
+        "loan": "Loan",
+        "subscription": "Subscription",
+        "own": "I own it"
+      }
+    }
+  },
+  "services": {
+    "set_cost": {
+      "name": "Set cost",
+      "description": "Adds a cost or an income to the planner of the app. If there is one with this name already, it is changed; fields you leave out stay as they are.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "For example Netflix, Electricity or the name of a car. Spelling does not matter: \"disney plus\" finds \"Disney+\"."
+        },
+        "kind": {
+          "name": "Kind",
+          "description": "Needed for a new entry."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "In the currency of the app. For a car: the rate of the lease, loan or subscription."
+        },
+        "every": {
+          "name": "Period",
+          "description": "The amount is per month if you leave this out."
+        },
+        "deal": {
+          "name": "Car: rate",
+          "description": "How the car is paid for."
+        },
+        "parts": {
+          "name": "Car: other costs",
+          "description": "Insurance, tax, fuel and so on, each with name, amount and every. A part with the same name is changed, an empty amount removes it, the others stay."
+        },
+        "due_month": {
+          "name": "One-off: month",
+          "description": "When it is planned, for example 2027-07."
+        },
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Only needed if several ListMyLife accounts are connected."
+        }
+      }
     }
   }
 }

@@ -60,6 +60,113 @@
     },
     "api_error": {
       "message": "ListMyLife kunde inte spara ändringen: {message}"
+    },
+    "costs_off": {
+      "message": "Kostnader är avstängda för Home Assistant. Tillåt dem i ListMyLife-appen: Inställningar → Anslut ChatGPT, Claude med flera → Home Assistant → Kostnader."
+    },
+    "no_account": {
+      "message": "ListMyLife är inte anslutet."
+    },
+    "which_account": {
+      "message": "Flera ListMyLife-konton är anslutna. Välj ett."
+    }
+  },
+  "device": {
+    "costs": {
+      "name": "Kostnader"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "left": {
+        "name": "Kvar per månad"
+      },
+      "total": {
+        "name": "Totalt per månad"
+      },
+      "income": {
+        "name": "Inkomster per månad"
+      },
+      "fixed": {
+        "name": "Boende & fasta"
+      },
+      "cars": {
+        "name": "Bilar"
+      },
+      "subscriptions": {
+        "name": "Abonnemang"
+      },
+      "flat_rates": {
+        "name": "Vardagsbudget"
+      }
+    }
+  },
+  "selector": {
+    "cost_kind": {
+      "options": {
+        "subscription": "Abonnemang",
+        "car": "Bil",
+        "fixed": "Fast kostnad (hyra, el)",
+        "flat_rate": "Vardagsbudget (mat, restaurang)",
+        "once": "Engångskostnad (semester, nya däck)",
+        "income": "Inkomst"
+      }
+    },
+    "cost_every": {
+      "options": {
+        "month": "per månad",
+        "quarter": "per kvartal",
+        "half_year": "per halvår",
+        "year": "per år"
+      }
+    },
+    "car_deal": {
+      "options": {
+        "lease": "Leasing",
+        "loan": "Billån",
+        "subscription": "Abonnemang",
+        "own": "Min egen"
+      }
+    }
+  },
+  "services": {
+    "set_cost": {
+      "name": "Ange kostnad",
+      "description": "Lägger till en kostnad eller inkomst i appens planerare. Finns namnet redan ändras posten; det du utelämnar behålls.",
+      "fields": {
+        "name": {
+          "name": "Namn",
+          "description": "Till exempel Netflix, El eller namnet på en bil. Stavningen spelar ingen roll: ”disney plus” hittar ”Disney+”."
+        },
+        "kind": {
+          "name": "Typ",
+          "description": "Behövs bara för en ny post."
+        },
+        "amount": {
+          "name": "Belopp",
+          "description": "I appens valuta. För en bil: leasing, billån eller abonnemang."
+        },
+        "every": {
+          "name": "Period",
+          "description": "Utan uppgift gäller beloppet per månad."
+        },
+        "deal": {
+          "name": "Bil: betalning",
+          "description": "Hur bilen betalas."
+        },
+        "parts": {
+          "name": "Bil: övriga kostnader",
+          "description": "Försäkring, skatt, bränsle och så vidare, var och en med name, amount och every. En del med samma namn ändras, ett tomt belopp tar bort den, de andra behålls."
+        },
+        "due_month": {
+          "name": "Engångskostnad: månad",
+          "description": "När den är planerad, till exempel 2027-07."
+        },
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Behövs bara om flera ListMyLife-konton är anslutna."
+        }
+      }
     }
   }
 }

@@ -32,4 +32,9 @@ async def async_get_config_entry_diagnostics(
             }
             for list_id, lst in data.lists.items()
         ],
+        "costs": {
+            "allowed": data.cost_summary is not None,
+            "entries": len(data.costs),
+            "cars": len(data.costs_of("car")),
+        },
     }

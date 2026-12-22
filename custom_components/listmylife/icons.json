@@ -1,0 +1,35 @@
+{
+  "entity": {
+    "sensor": {
+      "left": {
+        "default": "mdi:cash-check"
+      },
+      "total": {
+        "default": "mdi:cash-minus"
+      },
+      "income": {
+        "default": "mdi:cash-plus"
+      },
+      "fixed": {
+        "default": "mdi:home-outline"
+      },
+      "cars": {
+        "default": "mdi:car-multiple"
+      },
+      "car": {
+        "default": "mdi:car"
+      },
+      "subscriptions": {
+        "default": "mdi:autorenew"
+      },
+      "flat_rates": {
+        "default": "mdi:wallet-outline"
+      }
+    }
+  },
+  "services": {
+    "set_cost": {
+      "service": "mdi:cash-edit"
+    }
+  }
+}

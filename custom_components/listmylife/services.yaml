@@ -1,0 +1,57 @@
+set_cost:
+  fields:
+    name:
+      required: true
+      example: Electricity
+      selector:
+        text:
+    kind:
+      example: fixed
+      selector:
+        select:
+          translation_key: cost_kind
+          options:
+            - subscription
+            - car
+            - fixed
+            - flat_rate
+            - once
+            - income
+    amount:
+      example: 89.5
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    every:
+      example: month
+      selector:
+        select:
+          translation_key: cost_every
+          options:
+            - month
+            - quarter
+            - half_year
+            - year
+    deal:
+      selector:
+        select:
+          translation_key: car_deal
+          options:
+            - lease
+            - loan
+            - subscription
+            - own
+    parts:
+      example: '[{"name": "Insurance", "amount": 480, "every": "year"}]'
+      selector:
+        object:
+    due_month:
+      example: "2027-07"
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: listmylife
