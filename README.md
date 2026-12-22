@@ -2,6 +2,7 @@
 
 Your [ListMyLife](https://listmylife.cloud.hyggecraftery.com) shopping lists and to-dos as to-do lists in Home Assistant.
 Add, tick off, edit, sort and delete items from dashboards, automations and voice ("Add milk to my shopping list").
+If you allow it, also your running costs from the planner as sensors.
 
 ## Install
 
@@ -27,6 +28,38 @@ No account, no password and no API key to copy.
 - New lists appear by themselves.
 - Ready for Assist: each list is its own device named like the list in the app (for example *Groceries*), so "Add milk to Groceries" works. A list renamed in the app is renamed here; a list deleted in the app (or no longer shared) is removed.
 
+## Running costs
+
+The planner of the app shows what goes out every month (rent, cars, subscriptions, groceries) and what is left. Home Assistant sees none of it until you allow it: in the app open **Settings → Connect ChatGPT, Claude and more → Home Assistant** and switch on **Costs**. With the next update you get a device *Costs* with one sensor each for
+
+- what is left over per month, the total and the income,
+- home & fixed costs, cars, subscriptions and budgets,
+- every car, with its rate, insurance, tax and so on as attributes.
+
+The numbers are the ones of the app: yearly amounts count with their share per month, one-off costs do not count. Reading them costs no extra call, they come with the lists. Switch **Costs** off and the sensors are removed.
+
+The action `listmylife.set_cost` adds a cost, or changes the one that has this name already. For example, keep the electricity bill up to date:
+
+```yaml
+automation:
+  - alias: Electricity bill in the planner
+    triggers:
+      - trigger: time
+        at: "06:00:00"
+    conditions:
+      - condition: template
+        value_template: "{{ now().day == 1 }}"
+    actions:
+      - action: listmylife.set_cost
+        data:
+          name: Electricity
+          kind: fixed
+          amount: "{{ states('sensor.electricity_cost_last_month') | float }}"
+          every: month
+```
+
+`kind` is `fixed`, `car`, `subscription`, `flat_rate`, `once` or `income`, `every` is `month`, `quarter`, `half_year` or `year`. A new entry counts per month if you leave `every` out; an existing entry keeps everything you leave out, also its period. Each action is one call.
+
 ## Free and Pro
 
 ListMyLife Pro is a one-time purchase in the app: no subscription, no renewal. Every call to ListMyLife counts:
@@ -42,7 +75,7 @@ On Free, Home Assistant uses the one connection (like an AI assistant).
 
 ## Privacy
 
-The integration talks only to the ListMyLife API. It stores one key in Home Assistant. Diagnostics contain counts only, never names or items.
+The integration talks only to the ListMyLife API. It stores one key in Home Assistant. Diagnostics contain counts only, never names, items or amounts. Costs are sent only after you allowed it for this connection in the app.
 Remove the connection in the app (Settings → Connect ChatGPT, Claude and more) or delete the integration in Home Assistant.
 
 ## Problems

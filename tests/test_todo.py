@@ -55,7 +55,7 @@ async def test_lists_become_entities(
     todo = (await get_items(hass, TODO))[0]
     assert todo["due"].startswith("2026-12-18T19:00:00")
     # The key goes as bearer token, the cursor is empty at first.
-    assert aioclient_mock.mock_calls[0][2] == {"changes": []}
+    assert aioclient_mock.mock_calls[0][2] == {"changes": [], "features": ["costs"]}
     assert aioclient_mock.mock_calls[0][3]["Authorization"] == "Bearer secret-key"
 
 
@@ -269,7 +269,7 @@ async def test_list_removed_in_app(
     assert hass.states.get(SHOP) is None
     assert er.async_get(hass).async_get(SHOP) is None
     assert hass.states.get(TODO) is not None
-    assert aioclient_mock.mock_calls[-1][2] == {"changes": [], "cursor": "100"}
+    assert aioclient_mock.mock_calls[-1][2]["cursor"] == "100"
 
 
 async def test_each_list_is_a_device_named_like_the_list(

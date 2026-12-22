@@ -60,6 +60,113 @@
     },
     "api_error": {
       "message": "ListMyLife konnte die Änderung nicht speichern: {message}"
+    },
+    "costs_off": {
+      "message": "Kosten sind für Home Assistant ausgeschaltet. Erlaube sie in der ListMyLife-App: Einstellungen → Mit ChatGPT, Claude und Co. verbinden → Home Assistant → Kosten."
+    },
+    "no_account": {
+      "message": "ListMyLife ist nicht verbunden."
+    },
+    "which_account": {
+      "message": "Mehrere ListMyLife-Konten sind verbunden. Wähle eines aus."
+    }
+  },
+  "device": {
+    "costs": {
+      "name": "Kosten"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "left": {
+        "name": "Übrig im Monat"
+      },
+      "total": {
+        "name": "Summe im Monat"
+      },
+      "income": {
+        "name": "Einnahmen im Monat"
+      },
+      "fixed": {
+        "name": "Wohnen & Fixes"
+      },
+      "cars": {
+        "name": "Autos"
+      },
+      "subscriptions": {
+        "name": "Abos"
+      },
+      "flat_rates": {
+        "name": "Pauschalen"
+      }
+    }
+  },
+  "selector": {
+    "cost_kind": {
+      "options": {
+        "subscription": "Abo",
+        "car": "Auto",
+        "fixed": "Feste Kosten (Miete, Strom)",
+        "flat_rate": "Pauschale (Einkaufen, Essen gehen)",
+        "once": "Einmalig (Urlaub, neue Reifen)",
+        "income": "Einnahme"
+      }
+    },
+    "cost_every": {
+      "options": {
+        "month": "im Monat",
+        "quarter": "im Quartal",
+        "half_year": "im Halbjahr",
+        "year": "im Jahr"
+      }
+    },
+    "car_deal": {
+      "options": {
+        "lease": "Leasing",
+        "loan": "Rate",
+        "subscription": "Abo",
+        "own": "Gehört mir"
+      }
+    }
+  },
+  "services": {
+    "set_cost": {
+      "name": "Kosten eintragen",
+      "description": "Trägt Kosten oder eine Einnahme in den Planer der App ein. Gibt es den Namen schon, wird der Eintrag geändert; was du weglässt, bleibt.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Zum Beispiel Netflix, Strom oder der Name eines Autos. Die Schreibweise ist egal: „disney plus“ findet „Disney+“."
+        },
+        "kind": {
+          "name": "Art",
+          "description": "Nur für einen neuen Eintrag nötig."
+        },
+        "amount": {
+          "name": "Betrag",
+          "description": "In der Währung der App. Beim Auto: Leasing, Rate oder Abo."
+        },
+        "every": {
+          "name": "Zeitraum",
+          "description": "Ohne Angabe gilt bei einem neuen Eintrag der Monat. Ein vorhandener behält seinen Zeitraum."
+        },
+        "deal": {
+          "name": "Auto: Rate",
+          "description": "Wie das Auto bezahlt wird."
+        },
+        "parts": {
+          "name": "Auto: weitere Kosten",
+          "description": "Versicherung, Steuer, Tanken und so weiter, je mit name, amount und every. Ein Teil mit gleichem Namen wird geändert, ein leerer Betrag entfernt ihn, die anderen bleiben."
+        },
+        "due_month": {
+          "name": "Einmalig: Monat",
+          "description": "Wann es geplant ist, zum Beispiel 2027-07."
+        },
+        "config_entry_id": {
+          "name": "Konto",
+          "description": "Nur nötig, wenn mehrere ListMyLife-Konten verbunden sind."
+        }
+      }
     }
   }
 }

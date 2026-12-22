@@ -6,7 +6,7 @@ from typing import Any
 
 import aiohttp
 
-from .const import API_BASE, PROVIDER
+from .const import API_BASE, FEATURES, PROVIDER
 
 
 class ListMyLifeError(Exception):
@@ -23,6 +23,10 @@ class ListMyLifeAuthError(ListMyLifeError):
 
 class ListMyLifeNotFoundError(ListMyLifeError):
     """Unknown, used or expired code, or an item that is gone (404)."""
+
+
+class ListMyLifeCostsOffError(ListMyLifeError):
+    """The user has not allowed costs for this connection in the app (403 `costs_off`)."""
 
 
 class ListMyLifeRateLimitError(ListMyLifeError):
@@ -77,6 +81,8 @@ class ListMyLifeClient:
                     raise ListMyLifeAuthError(message)
                 if resp.status == 402:
                     raise ListMyLifeLimitError(error.get("limit"), message)
+                if error.get("error") == "costs_off":
+                    raise ListMyLifeCostsOffError(message)
                 if resp.status == 404:
                     raise ListMyLifeNotFoundError(message)
                 if resp.status == 429:
@@ -103,8 +109,8 @@ class ListMyLifeClient:
         return await self._request("GET", "/v1/me")
 
     async def sync(self, cursor: str | None) -> dict[str, Any]:
-        """All lists and items changed since `cursor`, in one call."""
-        body: dict[str, Any] = {"changes": []}
+        """Everything changed since `cursor` (lists, items, costs), in one call."""
+        body: dict[str, Any] = {"changes": [], "features": FEATURES}
         if cursor:
             body["cursor"] = cursor
         return await self._request("POST", "/v1/sync", body)
@@ -120,3 +126,7 @@ class ListMyLifeClient:
     async def delete_item(self, item_id: str) -> None:
         """Delete an item."""
         await self._request("DELETE", f"/v1/items/{item_id}")
+
+    async def set_cost(self, data: dict[str, Any]) -> dict[str, Any]:
+        """Add a cost, or change the fields sent on the one that has this name already."""
+        return await self._request("POST", "/v1/costs", {**data, "on_existing": "update"})

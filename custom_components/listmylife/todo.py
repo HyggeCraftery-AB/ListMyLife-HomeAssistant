@@ -19,9 +19,9 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
-from .api import ListMyLifeError, ListMyLifeLimitError, ListMyLifeNotFoundError
+from .api import ListMyLifeNotFoundError
 from .const import DOMAIN
-from .coordinator import ListMyLifeConfigEntry, ListMyLifeCoordinator, sort_key
+from .coordinator import ListMyLifeConfigEntry, ListMyLifeCoordinator, find_device, sort_key
 from .recurrence import next_due
 
 PARALLEL_UPDATES = 0
@@ -59,12 +59,12 @@ async def async_setup_entry(
         if new:
             async_add_entities(ListMyLifeTodoList(coordinator, lid) for lid in new)
         for lid in list(known):
-            device = devices.async_get_device(identifiers={(DOMAIN, list_key(entry, lid))})
+            device = find_device(hass, entry, list_key(entry, lid))
             if lid not in lists:
                 # Deleted in the app or no longer shared: drop the stale device and entity.
                 known.discard(lid)
                 if device:
-                    devices.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
+                    devices.async_remove_device(device.id)
             elif device and (name := lists[lid].get("name")) and device.name != name:
                 devices.async_update_device(device.id, name=name)
 
@@ -176,23 +176,6 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
             raise HomeAssistantError(f"Item {uid} is not on this list")
         return item
 
-    async def _call(self, coro: Any) -> Any:
-        try:
-            return await coro
-        except ListMyLifeLimitError as err:
-            self.coordinator.handle_limit(err)
-            raise HomeAssistantError(
-                translation_domain=DOMAIN,
-                translation_key="limit_reached",
-                translation_placeholders={"message": str(err)},
-            ) from err
-        except ListMyLifeError as err:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN,
-                translation_key="api_error",
-                translation_placeholders={"message": str(err)},
-            ) from err
-
     async def async_create_todo_item(self, item: TodoItem) -> None:
         """Add an item; the server picks the department."""
         data: dict[str, Any] = {"name": item.summary or ""}
@@ -200,7 +183,9 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
             data["note"] = item.description
         if item.due is not None:
             data.update(_schedule({}, item.due))
-        created = await self._call(self.coordinator.client.create_item(self._list_id, data))
+        created = await self.coordinator.async_change(
+            self.coordinator.client.create_item(self._list_id, data)
+        )
         self.coordinator.apply_item(created)
 
     async def async_update_todo_item(self, item: TodoItem) -> None:
@@ -236,7 +221,9 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
                 patch["done"] = done
         if not patch:
             return
-        updated = await self._call(self.coordinator.client.update_item(current["id"], patch))
+        updated = await self.coordinator.async_change(
+            self.coordinator.client.update_item(current["id"], patch)
+        )
         self.coordinator.apply_item(updated)
 
     async def async_delete_todo_items(self, uids: list[str]) -> None:
@@ -246,7 +233,7 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
             for uid in uids:
                 self._item(uid)
                 try:
-                    await self._call(self.coordinator.client.delete_item(uid))
+                    await self.coordinator.async_change(self.coordinator.client.delete_item(uid))
                 except HomeAssistantError as err:
                     if not isinstance(err.__cause__, ListMyLifeNotFoundError):
                         raise
@@ -269,7 +256,7 @@ class ListMyLifeTodoList(CoordinatorEntity[ListMyLifeCoordinator], TodoListEntit
                 new_sort = (before + sort_key(others[index + 1])) / 2
             else:
                 new_sort = before + SORT_GAP
-        updated = await self._call(
+        updated = await self.coordinator.async_change(
             self.coordinator.client.update_item(moving["id"], {"sort": new_sort})
         )
         self.coordinator.apply_item(updated)

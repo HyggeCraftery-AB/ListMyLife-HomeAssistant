@@ -8,6 +8,9 @@ from typing import Final
 DOMAIN: Final = "listmylife"
 API_BASE: Final = "https://listmylife-api.cloud.hyggecraftery.com"
 PROVIDER: Final = "homeassistant"
+# What this version understands. Costs only come if the user allows them for the connection in the
+# app, and they come with the same call as the lists.
+FEATURES: Final = ["costs"]
 
 CONF_TOKEN: Final = "token"
 CONF_CODE: Final = "code"
