@@ -6,6 +6,8 @@ If you allow it, also your running costs from the planner as sensors.
 
 ## Install
 
+Needs Home Assistant 2025.12 or newer.
+
 1. In Home Assistant open HACS, or click:
 
    [![Open HACS repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=HyggeCraftery-AB&repository=ListMyLife-HomeAssistant&category=integration)
